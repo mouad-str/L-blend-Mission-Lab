@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'blend Mission Lab </title>
+    <meta name="description"
+        content="L'blend Mission Lab is a youth-powered creative production platform bridging local needs with creative missions.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&family=Cairo:wght@200;300;400;600;700;900&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        // On page load, apply theme immediately before render
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        display: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        lab: {
+                            50: '#FAF9F6', // L'blend light background / cream
+                            100: '#F5F5F0',
+                            500: '#004C4C', // L'blend Teal
+                            600: '#E5D548', // L'blend Yellow
+                            900: '#003C3C', // Darker Teal
+                            950: '#001A1A', // Deepest Teal
+                        },
+                        brand: {
+                            teal: '#004C4C',
+                            gold: '#E5D548',
+                            yellow: '#E5D548',
+                            sand: '#FAF9F6',
+                            darkTeal: '#003C3C',
+                        }
+                    },
+                    animation: {
+                        'marquee': 'marquee 25s linear infinite',
+                        'marquee2': 'marquee2 25s linear infinite',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        marquee2: {
+                            '0%': { transform: 'translateX(100%)' },
+                            '100%': { transform: 'translateX(0%)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #004c4c;
+            overflow-x: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* L'blend core custom utility classes */
+        .lblend-btn-primary {
+            background-color: #004C4C !important;
+            color: #ffffff !important;
+            border-style: solid !important;
+            border-left-width: 5px !important;
+            border-color: #E5D548 !important;
+            border-radius: 0px !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            z-index: 10;
+        }
+        .lblend-btn-primary:hover {
+            color: #004C4C !important;
+            background-color: #E5D548 !important;
+            border-left-width: 10px !important;
+            border-color: #004C4C !important;
+        }
+
+        .lblend-btn-secondary {
+            background-color: #E5D548 !important;
+            color: #004C4C !important;
+            border-style: solid !important;
+            border-left-width: 5px !important;
+            border-color: #004C4C !important;
+            border-radius: 0px !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            z-index: 10;
+        }
+        .lblend-btn-secondary:hover {
+            color: #ffffff !important;
+            background-color: #004C4C !important;
+            border-left-width: 10px !important;
+            border-color: #E5D548 !important;
+        }
+
+        .lblend-btn-outline {
+            background-color: transparent !important;
+            color: #004C4C !important;
+            border: 2px solid #004C4C !important;
+            border-left-width: 5px !important;
+            border-color: #E5D548 !important;
+            border-radius: 0px !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+        .lblend-btn-outline:hover {
+            color: #ffffff !important;
+            background-color: #004C4C !important;
+            border-color: #004C4C !important;
+            border-left-width: 10px !important;
+            border-left-color: #E5D548 !important;
+        }
+
+        .lblend-card {
+            background-color: #ffffff !important;
+            color: #004C4C !important;
+            border-style: solid !important;
+            border-width: 5px !important;
+            border-color: #E5D548 !important;
+            border-radius: 0px !important;
+        }
+        .lblend-card-teal {
+            background-color: #004C4C !important;
+            color: #ffffff !important;
+            border-style: solid !important;
+            border-width: 5px !important;
+            border-color: #E5D548 !important;
+            border-radius: 0px !important;
+        }
+
+        .lblend-heading {
+            background-color: #E5D548 !important;
+            color: #004C4C !important;
+            border-style: solid !important;
+            border-bottom-width: 0px !important;
+            border-left-width: 5px !important;
+            border-color: #004C4C !important;
+            padding: 10px 20px !important;
+            border-radius: 0px !important;
+            display: inline-block;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Reset roundness to match block design */
+        .rounded-full, 
+        .rounded-3xl, 
+        .rounded-2xl, 
+        .rounded-xl, 
+        .rounded-lg, 
+        .rounded-md,
+        .rounded-[40px],
+        .rounded-[32px],
+        .rounded-[28px],
+        .rounded-[24px] {
+            border-radius: 0px !important;
+        }
+
+        .glass-panel {
+            background: #ffffff;
+            border: 1px solid rgba(0, 76, 76, 0.15);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Reveal delay variants */
+        .reveal.delay-100 {
+            transition-delay: 100ms;
+        }
+
+        .reveal.delay-200 {
+            transition-delay: 200ms;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #004C4C, #E5D548);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-pattern {
+            background-image: radial-gradient(rgba(0, 76, 76, 0.07) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* Dark Mode Overrides */
+        .dark body {
+            background-color: #051414 !important;
+            color: #FAF9F6 !important;
+        }
+        .dark main {
+            background-color: #051414 !important;
+            color: #FAF9F6 !important;
+        }
+        .dark .bg-white {
+            background-color: #0a2020 !important;
+        }
+        .dark .bg-\[\#FAF9F6\] {
+            background-color: #051414 !important;
+        }
+        .dark .lblend-card {
+            background-color: #0a2020 !important;
+            color: #FAF9F6 !important;
+            border-color: #E5D548 !important;
+        }
+        .dark .lblend-card-teal {
+            background-color: #051818 !important;
+            color: #FAF9F6 !important;
+            border-color: #E5D548 !important;
+        }
+        .dark .lblend-heading {
+            background-color: #E5D548 !important;
+            color: #051414 !important;
+            border-color: #051414 !important;
+        }
+        .dark .text-\[\#004C4C\] {
+            color: #FAF9F6 !important;
+        }
+        .dark .text-\[\#004C4C\]\/80 {
+            color: rgba(250, 249, 246, 0.8) !important;
+        }
+        .dark .text-\[\#004C4C\]\/70 {
+            color: rgba(250, 249, 246, 0.7) !important;
+        }
+        .dark .text-\[\#004C4C\]\/20 {
+            color: rgba(250, 249, 246, 0.2) !important;
+        }
+        .dark .border-\[\#004C4C\]\/20 {
+            border-color: rgba(250, 249, 246, 0.2) !important;
+        }
+        .dark .border-\[\#004C4C\]\/10 {
+            border-color: rgba(250, 249, 246, 0.1) !important;
+        }
+        .dark .text-gradient {
+            background: linear-gradient(135deg, #E5D548, #FAF9F6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .dark footer {
+            background-color: #030d0d !important;
+        }
+
+        /* Navbar theme adaptability */
+        #navbar-bg {
+            background-color: #001A1A; /* default dark */
+        }
+        .dark #navbar-bg {
+            background-color: #030d0d !important;
+        }
+        /* When light mode (i.e. document does NOT have class 'dark') */
+        html:not(.dark) #navbar-bg {
+            background-color: #ffffff !important;
+            border-bottom: 1px solid rgba(0, 76, 76, 0.1);
+        }
+        html:not(.dark) #navbar-inner a.text-zinc-400 {
+            color: #004C4C !important;
+        }
+        html:not(.dark) #navbar-inner a.text-zinc-400:hover {
+            color: #004C4C !important;
+            background-color: rgba(0, 76, 76, 0.05) !important;
+        }
+        html:not(.dark) #navbar-inner a.text-white {
+            color: #004C4C !important;
+            background-color: rgba(0, 76, 76, 0.1) !important;
+        }
+        html:not(.dark) #navbar-inner .bg-white\/5 {
+            background-color: rgba(0, 76, 76, 0.05) !important;
+            border-color: rgba(0, 76, 76, 0.1) !important;
+        }
+        html:not(.dark) #navbar-inner .text-white {
+            color: #004C4C !important;
+        }
+        html:not(.dark) #navbar-inner .hover\:bg-white\/10:hover {
+            background-color: rgba(0, 76, 76, 0.1) !important;
+        }
+        html:not(.dark) #navbar-inner .border-white\/20 {
+            border-color: rgba(0, 76, 76, 0.2) !important;
+        }
+        html:not(.dark) #navbar-inner .bg-white {
+            background-color: #004C4C !important;
+            color: #ffffff !important;
+        }
+        html:not(.dark) #navbar-inner .bg-white:hover {
+            background-color: #E5D548 !important;
+            color: #004C4C !important;
+        }
+        html:not(.dark) #menu-icon {
+            color: #004C4C !important;
+        }
+        html:not(.dark) #mobile-menu {
+            background-color: #ffffff !important;
+        }
+        html:not(.dark) #mobile-menu .mobile-link {
+            color: #004C4C !important;
+        }
+        html:not(.dark) #mobile-menu .mobile-link:hover {
+            color: #E5D548 !important;
+        }
+        html:not(.dark) #mobile-menu .mobile-link.text-\[\#E5D548\] {
+            color: #004C4C !important;
+            font-weight: 900;
+        }
+        html:not(.dark) #mobile-menu .bg-white {
+            background-color: #004C4C !important;
+            color: #ffffff !important;
+        }
+        html:not(.dark) #mobile-menu .bg-lab-500 {
+            background-color: #E5D548 !important;
+            color: #004C4C !important;
+        }
+        html:not(.dark) #mobile-theme-row {
+            border-color: rgba(0, 76, 76, 0.1) !important;
+        }
+        html:not(.dark) #mobile-theme-row span {
+            color: #004C4C !important;
+        }
+
+        /* Success screen fade in */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-lab-500 selection:text-white">
+
+    <!-- background glows -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none mix-blend-screen opacity-50">
+        <div
+            class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-lab-500 rounded-full mix-blend-screen filter blur-[128px] animate-blob">
+        </div>
+        <div
+            class="absolute top-[20%] right-[-10%] w-96 h-96 bg-yellow-500 rounded-full mix-blend-screen filter blur-[128px] animate-blob animation-delay-2000">
+        </div>
+        <div
+            class="absolute bottom-[-20%] left-[20%] w-96 h-96 bg-purple-500 rounded-full mix-blend-screen filter blur-[128px] animate-blob animation-delay-4000">
+        </div>
+    </div>
+
+    <!-- 1. NAVBAR -->
+    <header class="fixed w-full z-50 transition-all duration-500 ease-in-out border-b border-transparent" id="navbar">
+        <div class="absolute inset-0 bg-lab-950/80 backdrop-blur-xl opacity-0 transition-opacity duration-500 border-b border-white/5"
+            id="navbar-bg"></div>
+        <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between relative z-10 transition-all duration-500"
+            id="navbar-inner">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-4 group">
+                <img src="logo.png" alt="L'blend Logo" class="w-12 h-12 object-contain group-hover:rotate-6 transition-transform duration-300">
+                <div class="font-display tracking-tight text-white flex flex-col justify-center">
+                    <span
+                        class="block text-xl font-bold leading-none mb-1 group-hover:text-zinc-200 transition-colors">L'BLEND</span>
+                    <span
+                        class="text-[10px] text-zinc-400 font-mono tracking-[0.2em] uppercase leading-none group-hover:text-lab-500 transition-colors">Mission
+                        Lab</span>
+                </div>
+            </a>
+
+            <!-- Desktop Links -->
+            <nav
+                class="hidden lg:flex items-center gap-1 bg-white/5 px-2 py-1 border border-white/10 backdrop-blur-md">
+                <a href="index.html" id="nav-link-home"
+                    class="px-5 py-2 text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition-colors">Home</a>
+                <a href="services.html" id="nav-link-services"
+                    class="px-5 py-2 text-sm font-medium text-white bg-white/10 transition-colors">Services</a>
+                <a href="faq.html" id="nav-link-faq"
+                    class="px-5 py-2 text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition-colors">FAQ</a>
+                <a href="contact.html" id="nav-link-contact"
+                    class="px-5 py-2 text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition-colors">Contact</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="hidden lg:flex items-center gap-3">
+                <!-- Theme Toggle Desktop -->
+                <button id="theme-toggle" class="w-10 h-10 border border-white/20 flex items-center justify-center text-zinc-300 hover:text-white hover:border-white transition-all bg-white/5 hover:bg-white/10" aria-label="Toggle theme">
+                    <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                </button>
+                <a href="contact.html"
+                    class="text-sm font-semibold text-white px-5 py-2.5 hover:bg-white/10 transition-colors border border-white/20">
+                    Join as Creator
+                </a>
+                <a href="contact.html"
+                    class="bg-white text-black px-6 py-2.5 text-sm font-bold hover:bg-[#E5D548] hover:text-[#004C4C] transition-all">
+                    Submit a Mission
+                </a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button class="lg:hidden text-zinc-300 hover:text-white p-2 relative z-50 transition-colors"
+                id="mobile-menu-btn" aria-label="Toggle menu">
+                <i data-lucide="menu" class="w-8 h-8" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div class="fixed inset-0 bg-lab-950/95 backdrop-blur-2xl z-40 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] opacity-0 pointer-events-none translate-y-[-20px]"
+            id="mobile-menu">
+            <div class="h-full flex flex-col justify-center px-8 pb-24 max-w-sm mx-auto w-full">
+                <div class="space-y-6 flex flex-col mt-12 mb-12">
+                    <a href="index.html" id="mobile-link-home"
+                        class="mobile-link text-3xl font-display font-bold text-zinc-400 hover:text-white transition-colors">Home</a>
+                    <a href="services.html" id="mobile-link-services"
+                        class="mobile-link text-3xl font-display font-bold text-[#E5D548] transition-colors">Services</a>
+                    <a href="faq.html" id="mobile-link-faq"
+                        class="mobile-link text-3xl font-display font-bold text-zinc-400 hover:text-white transition-colors">FAQ</a>
+                    <a href="contact.html" id="mobile-link-contact"
+                        class="mobile-link text-3xl font-display font-bold text-zinc-400 hover:text-white transition-colors">Contact</a>
+                </div>
+                <div class="flex items-center justify-between mb-6 pb-6 border-b border-white/10" id="mobile-theme-row">
+                    <span class="text-sm font-mono tracking-widest text-zinc-400 uppercase">Appearance</span>
+                    <button id="mobile-theme-toggle" class="w-10 h-10 border border-white/20 flex items-center justify-center text-zinc-300 hover:text-white hover:border-white transition-all bg-white/5" aria-label="Toggle theme">
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                    </button>
+                </div>
+                <div class="flex flex-col gap-4 border-t border-white/10 pt-8">
+                    <a href="contact.html"
+                        class="mobile-link bg-white text-black text-center px-6 py-4 text-lg font-bold hover:bg-zinc-200 transition-colors">Submit
+                        a Mission</a>
+                    <a href="contact.html"
+                        class="mobile-link bg-lab-500 text-white text-center px-6 py-4 text-lg font-bold hover:bg-lab-600 transition-colors">Join
+                        as Creator</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="min-h-screen pt-36 pb-24 bg-[#FAF9F6] relative overflow-hidden text-[#004C4C]">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#004C4C]/5 to-transparent bg-[size:30px_30px] opacity-40 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <!-- Header Row -->
+            <div class="mb-16 reveal max-w-3xl">
+                <span class="lblend-heading mb-4">What We Do</span>
+                <h1 class="text-5xl md:text-7xl font-display font-black uppercase tracking-tight">Our Production <span class="text-gradient">Tracks</span></h1>
+                <p class="mt-6 text-lg md:text-xl text-[#004C4C]/80 max-w-2xl font-normal leading-relaxed">
+                    We deploy specialized youth squads to execute distinct digital production missions tailored to cooperatives, startups, and community initiatives in Tiznit.
+                </p>
+            </div>
+
+            <!-- Section 1: Interactive Service Tracks Switcher -->
+            <div class="mb-24 reveal">
+                <!-- Track Pill Selector -->
+                <div class="max-w-xl mx-auto relative flex p-1 bg-[#004C4C]/5 dark:bg-white/5 border border-[#004C4C]/10 dark:border-white/10 rounded-none mb-12 relative z-10">
+                    <!-- Sliding pill highlight -->
+                    <div id="track-pill" class="absolute top-1 bottom-1 left-1 w-[calc(33.333%-4px)] bg-[#004C4C] dark:bg-[#E5D548] transition-transform duration-300 ease-out z-0"></div>
+                    
+                    <button onclick="switchTrack('brand', 0)" class="relative z-10 w-1/3 py-3.5 text-xs font-mono font-bold uppercase tracking-wider transition-colors duration-300 text-white dark:text-zinc-900 focus:outline-none" id="btn-track-brand">
+                        Brand & Visuals
+                    </button>
+                    <button onclick="switchTrack('digital', 1)" class="relative z-10 w-1/3 py-3.5 text-xs font-mono font-bold uppercase tracking-wider transition-colors duration-300 text-[#004C4C] dark:text-white/70 focus:outline-none" id="btn-track-digital">
+                        Digital Products
+                    </button>
+                    <button onclick="switchTrack('content', 2)" class="relative z-10 w-1/3 py-3.5 text-xs font-mono font-bold uppercase tracking-wider transition-colors duration-300 text-[#004C4C] dark:text-white/70 focus:outline-none" id="btn-track-content">
+                        Content & Social
+                    </button>
+                </div>
+
+                <!-- Tracks Info Cards Container -->
+                <div class="grid lg:grid-cols-12 gap-8 items-stretch min-h-[420px]">
+                    <!-- Left Details Block (Col span 7) -->
+                    <div class="lg:col-span-7 lblend-card p-8 md:p-10 bg-white relative flex flex-col justify-between" id="track-details-card">
+                        
+                        <!-- Brand & Visuals Content -->
+                        <div id="details-brand" class="space-y-6">
+                            <span class="font-mono text-xs text-amber-600 dark:text-[#E5D548] font-bold uppercase tracking-widest block">Track 01 / Visual Identity</span>
+                            <h3 class="text-3xl font-display font-black uppercase tracking-tight">Brand & Identity Systems</h3>
+                            <p class="text-[#004C4C]/80 dark:text-zinc-300 text-base leading-relaxed font-normal">
+                                We help local businesses, cooperatives, and startups stand out and build instant credibility. Our design squads construct complete logo marks and style foundations from the ground up.
+                            </p>
+                            <div class="grid md:grid-cols-2 gap-4 pt-4 border-t border-[#004C4C]/10 dark:border-white/10">
+                                <div>
+                                    <span class="block text-[10px] font-mono uppercase tracking-widest text-[#004C4C]/60 dark:text-zinc-400 mb-2">Core Deliverables</span>
+                                    <ul class="text-sm space-y-1 font-medium">
+                                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#E5D548]"></span> Custom Logo Suite</li>
+                                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#E5D548]"></span> Typography & Palettes</li>
+                                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#E5D548]"></span> Product Package Design</li>
+                                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#E5D548]"></span> Brand Guidelines Book</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] font-mono uppercase tracking-widest text-[#004C4C]/60 dark:text-zinc-400 mb-2">Target Timeline</span>
+                                    <span class="text-xl font-display font-black text-[#004C4C] dark:text-[#E5D548]">2 - 3 Weeks</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Digital Products Content (hidden initially) -->
+                        <div id="details-digital" class="space-y-6 hidden">
+                            <span class="font-mono text-xs text-amber-600 dark:text-[#E5D548] font-bold uppercase tracking-widest block">Track 02 / Frontend & UI</span>
+                            <h3 class="text-3xl font-display font-black uppercase tracking-tight">Websites & Digital Portals</h3>
+                            <p class="text-[#004C4C]/80 dark:text-zinc-300 text-base leading-relaxed font-normal">
+                                We design and launch lightweight, fast, and responsive digital products. From structured showcase landing pages to cooperative ecommerce portals, our squads build experiences that load fast and look premium.
+                            </p>
+                            <div class="grid md:grid-cols-2 gap-4 pt-4 border-t border-[#004C4C]/10 dark:border-white/10">
+                                <div>
+                                    <span class="block text-[10px] font-mono uppercase tracking-widest text-[#004C4C]/60 dark:text-zinc-400 mb-2">Core Deliverables</span>
+                                    <ul class="text-sm space-y-1 font-medium">
+                                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#E5D548]"></span> Interactive Landing Pages</li>
+                                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#E5D548]"></span> Responsive UI/UX Prototypes</li>
+                                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#E5D548]"></span> Custom Domain Deployments</li>
+                                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#E5D548]"></span> Lightweight CMS Settings</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] font-mono uppercase tracking-widest text-[#004C4C]/60 dark:text-zinc-400 mb-2">Target Timeline</span>
+                                    <span class="text-xl font-display font-black text-[#004C4C] dark:text-[#E5D548]">3 - 5 Weeks</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Content & Social Content (hidden initially) -->
+                        <div id="details-content" class="space-y-6 hidden">
+                            <span class="font-mono text-xs text-amber-600 dark:text-[#E5D548] font-bold uppercase tracking-widest block">Track 03 / Multi-Media Production</span>
+                            <h3 class="text-3xl font-display font-black uppercase tracking-tight">Social Content & Campaigns</h3>
+                            <p class="text-[#004C4C]/80 dark:text-zinc-300 text-base leading-relaxed font-normal">
+                                We produce reels, vertical videos, photography suites, and copy briefs to build digital communities. We pair creators to execute campaigns that align with your team's visual language.
+                            </p>
+                            <div class="grid md:grid-cols-2 gap-4 pt-4 border-t border-[#004C4C]/10 dark:border-white/10">
+                                <div>
+                                    <span class="block text-[10px] font-mono uppercase tracking-widest text-[#004C4C]/60 dark:text-zinc-400 mb-2">Core Deliverables</span>
+                                    <ul class="text-sm space-y-1 font-medium">
+                                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#E5D548]"></span> Short-form Video Reels</li>
+                                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#E5D548]"></span> Product Photographic Suites</li>
+                                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#E5D548]"></span> Copy briefs & Translations</li>
+                                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-[#E5D548]"></span> Event Coverage packages</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] font-mono uppercase tracking-widest text-[#004C4C]/60 dark:text-zinc-400 mb-2">Target Timeline</span>
+                                    <span class="text-xl font-display font-black text-[#004C4C] dark:text-[#E5D548]">Weekly / Event-Based</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CTA Bottom Link -->
+                        <a href="contact.html" class="lblend-btn-secondary w-full py-3.5 text-center text-xs font-mono font-bold uppercase tracking-wider flex justify-center items-center gap-2 mt-8">
+                            Select This Track <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+
+                    </div>
+
+                    <!-- Right visual panel (Col span 5) -->
+                    <div class="lg:col-span-5 lblend-card p-8 bg-[#004C4C] text-white flex flex-col justify-between border-l-[8px] border-l-[#E5D548]" id="track-visual-card">
+                        <div class="space-y-6">
+                            <h4 class="text-xl font-display font-black uppercase text-[#E5D548]" id="visual-card-title">Production Quality</h4>
+                            <p class="text-sm text-zinc-200 leading-relaxed font-normal" id="visual-card-desc">
+                                Every visual asset we build goes through a standard testing and validation review with L'blend mentors to ensure corporate-level polish.
+                            </p>
+                        </div>
+                        <div class="border border-white/10 p-6 bg-white/5 font-mono text-xs space-y-4">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-[#E5D548]"></i>
+                                <span>Mentored Intake Approval</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-[#E5D548]"></i>
+                                <span>High-Quality Export Files</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-[#E5D548]"></i>
+                                <span>Complete Asset Handover</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: The Client Journey (Timeline) -->
+            <div class="mb-32 reveal">
+                <div class="text-center mb-16 max-w-xl mx-auto">
+                    <span class="lblend-heading mb-4 text-xs uppercase tracking-widest font-mono">Simple Process</span>
+                    <h2 class="text-4xl md:text-5xl font-display font-black uppercase tracking-tight">How It Works</h2>
+                    <p class="text-base text-[#004C4C]/80 dark:text-zinc-300 mt-4 leading-relaxed">Three basic checkpoints to launch a creative brief and deploy assets directly to production.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8 relative">
+                    <!-- Line connecting timeline (only on desktop) -->
+                    <div class="hidden md:block absolute top-10 left-16 right-16 h-1 border-t-2 border-dashed border-[#004C4C]/10 dark:border-white/10 -z-10"></div>
+
+                    <!-- Step 1 -->
+                    <div class="lblend-card p-8 bg-white relative hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 bg-[#004C4C] text-white flex items-center justify-center font-mono font-bold text-lg mb-6 relative">
+                                01
+                            </div>
+                            <h4 class="text-xl font-display font-black uppercase mb-3">Scope the Brief</h4>
+                            <p class="text-sm text-[#004C4C]/80 dark:text-zinc-300 leading-relaxed font-normal">
+                                Click "Submit a Mission" and briefly describe what you need, your background, and your target timeline.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="lblend-card p-8 bg-white relative hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 bg-[#004C4C] text-white flex items-center justify-center font-mono font-bold text-lg mb-6 relative">
+                                02
+                            </div>
+                            <h4 class="text-xl font-display font-black uppercase mb-3">Match the Squad</h4>
+                            <p class="text-sm text-[#004C4C]/80 dark:text-zinc-300 leading-relaxed font-normal">
+                                We match your brief with a dedicated squad of youth designers, videographers, or developers, backed by professional mentors.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="lblend-card p-8 bg-white relative hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 bg-[#E5D548] text-[#004C4C] flex items-center justify-center font-mono font-bold text-lg mb-6 relative border border-[#004C4C]">
+                                03
+                            </div>
+                            <h4 class="text-xl font-display font-black uppercase mb-3 text-[#004C4C] dark:text-[#E5D548]">Build & Launch</h4>
+                            <p class="text-sm text-[#004C4C]/80 dark:text-zinc-300 leading-relaxed font-normal">
+                                Review drafts directly inside the console, request edits, and receive full assets mapped to your project workspace.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Curated Portfolios -->
+            <div class="mb-32 reveal">
+                <div class="text-center mb-16 max-w-xl mx-auto">
+                    <span class="lblend-heading mb-4 text-xs uppercase tracking-widest font-mono">Outcomes</span>
+                    <h2 class="text-4xl md:text-5xl font-display font-black uppercase tracking-tight">Featured Missions</h2>
+                    <p class="text-base text-[#004C4C]/80 dark:text-zinc-300 mt-4 leading-relaxed">Explore some real visual outcomes produced by squads in Tiznit.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Project 1 -->
+                    <div class="lblend-card bg-white overflow-hidden group">
+                        <div class="h-48 bg-[#004C4C]/5 dark:bg-white/5 border-b-2 border-[#004C4C]/10 dark:border-white/10 flex items-center justify-center relative overflow-hidden">
+                            <i data-lucide="palette" class="w-16 h-16 text-[#004C4C]/20 dark:text-white/20 group-hover:scale-110 transition-transform duration-300"></i>
+                            <div class="absolute bottom-4 left-4 bg-[#E5D548] text-[#004C4C] font-mono text-[9px] uppercase tracking-widest font-black py-1 px-2.5">
+                                Branding
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <h4 class="text-xl font-display font-black uppercase">Tiznit Silver Cooperative</h4>
+                            <p class="text-xs text-[#004C4C]/80 dark:text-zinc-300 leading-relaxed font-normal">
+                                Reconstructed a modern jewelry logo mark and visual label template for local artisan silver packages.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="lblend-card bg-white overflow-hidden group">
+                        <div class="h-48 bg-[#004C4C]/5 dark:bg-white/5 border-b-2 border-[#004C4C]/10 dark:border-white/10 flex items-center justify-center relative overflow-hidden">
+                            <i data-lucide="globe" class="w-16 h-16 text-[#004C4C]/20 dark:text-white/20 group-hover:scale-110 transition-transform duration-300"></i>
+                            <div class="absolute bottom-4 left-4 bg-[#E5D548] text-[#004C4C] font-mono text-[9px] uppercase tracking-widest font-black py-1 px-2.5">
+                                Web Dev
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <h4 class="text-xl font-display font-black uppercase">Medina Craft Hub</h4>
+                            <p class="text-xs text-[#004C4C]/80 dark:text-zinc-300 leading-relaxed font-normal">
+                                Designed a fully responsive craft listing landing page showcasing independent artisans to visitors.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="lblend-card bg-white overflow-hidden group">
+                        <div class="h-48 bg-[#004C4C]/5 dark:bg-white/5 border-b-2 border-[#004C4C]/10 dark:border-white/10 flex items-center justify-center relative overflow-hidden">
+                            <i data-lucide="video" class="w-16 h-16 text-[#004C4C]/20 dark:text-white/20 group-hover:scale-110 transition-transform duration-300"></i>
+                            <div class="absolute bottom-4 left-4 bg-[#E5D548] text-[#004C4C] font-mono text-[9px] uppercase tracking-widest font-black py-1 px-2.5">
+                                Campaigns
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <h4 class="text-xl font-display font-black uppercase">Tiznit Artisan Stories</h4>
+                            <p class="text-xs text-[#004C4C]/80 dark:text-zinc-300 leading-relaxed font-normal">
+                                Produced a campaign suite of 6 high-quality short reels detailing workshop production lines.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Dual Testimonials -->
+            <div class="mb-32 reveal">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Client quote -->
+                    <div class="lblend-card p-8 bg-white flex flex-col justify-between border-l-[8px] border-l-[#E5D548] min-h-[220px]">
+                        <p class="italic text-base text-[#004C4C] dark:text-zinc-200 leading-relaxed">
+                            "Working with the Mission Lab squad was incredibly easy. They mapped out our brand brief, and delivered a modern logo set that immediately upgraded our client packaging."
+                        </p>
+                        <div class="mt-6">
+                            <span class="block text-xs font-mono uppercase tracking-wider text-zinc-400 font-bold">The Client Experience</span>
+                            <span class="block text-sm font-bold text-[#004C4C] dark:text-[#E5D548] mt-1">Fatma Ait, Founder of Tiznit Argan Co.</span>
+                        </div>
+                    </div>
+
+                    <!-- Creator quote -->
+                    <div class="lblend-card p-8 bg-white flex flex-col justify-between border-l-[8px] border-l-[#004C4C] dark:border-l-white min-h-[220px]">
+                        <p class="italic text-base text-[#004C4C] dark:text-zinc-200 leading-relaxed">
+                            "Mission Lab let me work on real client branding projects in a professional setup. Designing visual suites under mentorship helped me transition into freelance design."
+                        </p>
+                        <div class="mt-6">
+                            <span class="block text-xs font-mono uppercase tracking-wider text-zinc-400 font-bold">The Creator Experience</span>
+                            <span class="block text-sm font-bold text-[#004C4C] dark:text-[#E5D548] mt-1">Karim, Squad Graphic Designer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: CTA Footer Wrapper -->
+            <div class="lblend-card p-10 bg-[#004C4C] text-white text-center space-y-6 relative overflow-hidden reveal">
+                <div class="absolute top-0 left-0 w-32 h-32 bg-[#E5D548]/5 blur-2xl"></div>
+                <h3 class="text-3xl md:text-5xl font-display font-black uppercase text-[#E5D548] tracking-tight">Ready To Plug In?</h3>
+                <p class="text-sm text-zinc-200 max-w-xl mx-auto leading-relaxed">
+                    Submit your creative requirements to the intake queue, or apply to join our youth creator squads today.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 pt-4">
+                    <a href="contact.html" class="lblend-btn-secondary px-8 py-4 font-bold text-sm uppercase font-mono tracking-wider flex justify-center items-center gap-2">
+                        Request a Mission <i data-lucide="rocket" class="w-4 h-4"></i>
+                    </a>
+                    <a href="contact.html" class="lblend-btn-outline border-white text-white hover:bg-white hover:text-[#004C4C] px-8 py-4 font-bold text-sm uppercase font-mono tracking-wider flex justify-center items-center gap-2">
+                        Apply to Join <i data-lucide="user-plus" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 13. FOOTER -->
+    <footer class="bg-[#004C4C] border-t-4 border-[#E5D548] pt-24 pb-12 relative overflow-hidden text-white">
+        <!-- Ambient graphic -->
+        <div
+            class="absolute top-0 right-0 w-[800px] h-[800px] bg-[radial-gradient(ellipse_at_top_right,rgba(229,213,72,0.04),transparent_50%)] pointer-events-none">
+        </div>
+        <div
+            class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[radial-gradient(ellipse_at_bottom_left,rgba(255,255,255,0.02),transparent_50%)] pointer-events-none">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <!-- Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8 mb-20">
+
+                <!-- Brand & Mission (Col span 4) -->
+                <div class="md:col-span-12 lg:col-span-4">
+                    <a href="index.html" class="inline-flex items-center gap-3 mb-8 group">
+                        <img src="logo.png" alt="L'blend Logo" class="w-10 h-10 object-contain group-hover:rotate-6 transition-transform duration-300">
+                        <div class="font-display font-bold tracking-tight text-white leading-none">
+                            <span class="block text-xl">L'BLEND</span>
+                            <span class="text-[10px] text-[#E5D548] font-mono tracking-widest uppercase group-hover:text-white transition-colors">Mission
+                                Lab</span>
+                        </div>
+                    </a>
+                    <p class="text-white/70 font-light leading-relaxed max-w-sm mb-8">
+                        The production engine of L'blend Creative Space. We turn local needs into strategic missions,
+                        executed entirely by the youth of Tiznit, Morocco.
+                    </p>
+                    <div class="flex gap-2">
+                        <a href="https://www.facebook.com/Lblend37/" target="_blank" rel="noopener noreferrer"
+                            class="w-12 h-12 bg-[#E5D548] hover:bg-[#FAF9F6] text-[#004C4C] flex items-center justify-center transition-all duration-300 shadow-sm"
+                            aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#004C4C" class="w-5 h-5">
+                                <path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.378 14.192 5 15.115 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/lblend37/" target="_blank" rel="noopener noreferrer"
+                            class="w-12 h-12 bg-[#E5D548] hover:bg-[#FAF9F6] text-[#004C4C] flex items-center justify-center transition-all duration-300 shadow-sm"
+                            aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#004C4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="https://twitter.com/lblend37" target="_blank" rel="noopener noreferrer"
+                            class="w-12 h-12 bg-[#E5D548] hover:bg-[#FAF9F6] text-[#004C4C] flex items-center justify-center transition-all duration-300 shadow-sm"
+                            aria-label="Twitter">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#004C4C" class="w-5 h-5">
+                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.youtube.com/@Lblend37" target="_blank" rel="noopener noreferrer"
+                            class="w-12 h-12 bg-[#E5D548] hover:bg-[#FAF9F6] text-[#004C4C] flex items-center justify-center transition-all duration-300 shadow-sm"
+                            aria-label="YouTube">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#004C4C" class="w-5 h-5">
+                                <path d="M23.498 6.163a3.003 3.003 0 00-2.11-2.11C19.518 3.545 12 3.545 12 3.545s-7.518 0-9.388.507a3.003 3.003 0 00-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 002.11 2.11c1.87.507 9.388.507 9.388.507s7.518 0 9.388-.507a3.003 3.003 0 002.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Nav Links (Col span 2) -->
+                <div class="md:col-span-4 lg:col-span-2">
+                    <h4 class="text-white font-bold font-display tracking-wide mb-6">Platform</h4>
+                    <ul class="space-y-4 text-sm font-light">
+                        <li><a href="index.html"
+                                class="text-white/70 hover:text-[#E5D548] hover:translate-x-1 inline-block transition-transform duration-300">What
+                                is the Lab?</a></li>
+                        <li><a href="services.html"
+                                class="text-white/70 hover:text-[#E5D548] hover:translate-x-1 inline-block transition-transform duration-300">Production
+                                Engine</a></li>
+                        <li><a href="services.html"
+                                class="text-white/70 hover:text-[#E5D548] hover:translate-x-1 inline-block transition-transform duration-300">Services</a>
+                        </li>
+                        <li><a href="index.html"
+                                class="text-white/70 hover:text-[#E5D548] hover:translate-x-1 inline-block transition-transform duration-300">Impact
+                                Stats</a></li>
+                        <li><a href="services.html"
+                                class="text-white/70 hover:text-[#E5D548] hover:translate-x-1 inline-block transition-transform duration-300">Partnerships</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- HQ Info (Col span 2) -->
+                <div class="md:col-span-4 lg:col-span-2">
+                    <h4 class="text-white font-bold font-display tracking-wide mb-6">Headquarters</h4>
+                    <address class="not-italic text-sm text-white/70 font-light space-y-4">
+                        <p class="leading-relaxed">
+                            <strong class="text-white font-semibold">L'blend Creative Space</strong><br>
+                            Avenue Al Maghrib Al Arabi<br>
+                            Tiznit 85000, Morocco
+                        </p>
+                        <a href="mailto:missions@lblend.ma"
+                            class="inline-flex flex-row items-center gap-2 hover:text-[#E5D548] transition-colors pt-2 border-t border-white/10 w-full mt-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-white/50"></i>
+                            missions@lblend.ma
+                        </a>
+                    </address>
+                </div>
+
+                <!-- Newsletter / Dispatch (Col span 4) -->
+                <div class="md:col-span-4 lg:col-span-4 lg:pl-10">
+                    <div class="bg-[#003C3C] p-8 border-2 border-[#E5D548] backdrop-blur-sm">
+                        <h4 class="text-white font-bold font-display tracking-wide mb-3 flex items-center gap-2">
+                            <i data-lucide="bell-ring" class="w-4 h-4 text-[#E5D548]"></i>
+                            The Mission Dispatch
+                        </h4>
+                        <p class="text-white/70 text-sm font-light mb-6 leading-relaxed">
+                            Get updates on new missions, portfolio releases, and youth impact stories from Tiznit.
+                        </p>
+                        <form class="flex flex-col gap-3">
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                    <i data-lucide="mail" class="w-4 h-4 text-white/50"></i>
+                                </div>
+                                <input type="email" placeholder="Email address"
+                                    class="w-full bg-[#004C4C] border-2 border-white/20 py-3 pl-11 pr-4 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#E5D548] transition-colors">
+                            </div>
+                            <button type="button"
+                                class="lblend-btn-secondary w-full py-3 px-4 text-sm font-bold flex items-center justify-center gap-2">
+                                Subscribe <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Copyright Bar -->
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 pt-8 border-t border-white/10">
+                <div class="flex items-center gap-2 text-white/40 text-xs font-mono uppercase tracking-widest">
+                    <span>&copy; 2026 L'blend</span>
+                    <span class="w-1 h-1 bg-white/20"></span>
+                    <span>All rights reserved</span>
+                </div>
+
+                <div class="flex items-center gap-6 text-sm text-white/40 font-light">
+                    <a href="#" class="hover:text-[#E5D548] transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-[#E5D548] transition-colors">Terms of Service</a>
+                </div>
+
+                <div class="flex items-center gap-2 text-white/40 text-xs font-mono">
+                    Built in <i data-lucide="map-pin" class="w-3 h-3 text-[#E5D548] inline mx-0.5"></i> Tiznit, MA
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Initialize icons & interactions -->
+    <script>
+        // Init Lucide icons
+        lucide.createIcons();
+
+        // Reveal animations equivalent to Framer Motion subtle reveals
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Navbar interactions
+        const navbarInner = document.getElementById('navbar-inner');
+        const navbarBg = document.getElementById('navbar-bg');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                // Scrolled state
+                navbarInner.classList.remove('h-24');
+                navbarInner.classList.add('h-20');
+                navbarBg.classList.remove('opacity-0');
+                navbarBg.classList.add('opacity-100');
+            } else {
+                // Hero state
+                navbarInner.classList.remove('h-20');
+                navbarInner.classList.add('h-24');
+                navbarBg.classList.add('opacity-0');
+                navbarBg.classList.remove('opacity-100');
+            }
+        });
+
+        // Mobile Menu interactions
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        const toggleMenu = () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-[-20px]');
+                mobileMenu.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                document.body.style.overflow = 'hidden';
+                mobileMenuBtn.innerHTML = '<i data-lucide="x" class="w-8 h-8"></i>';
+                lucide.createIcons();
+            } else {
+                mobileMenu.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-20px]');
+                document.body.style.overflow = '';
+                mobileMenuBtn.innerHTML = '<i data-lucide="menu" class="w-8 h-8"></i>';
+                lucide.createIcons();
+            }
+        };
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', () => {
+            if (isMenuOpen) toggleMenu();
+        }));
+
+        // Ensure starting padding
+        window.dispatchEvent(new Event('scroll'));
+
+        // Theme toggle logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const mobileThemeToggleBtn = document.getElementById('mobile-theme-toggle');
+
+        const toggleTheme = () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+            lucide.createIcons();
+        };
+
+        if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
+        if (mobileThemeToggleBtn) mobileThemeToggleBtn.addEventListener('click', toggleTheme);
+
+        // ── Service Tracks tab switching ───────────────────────────────────
+        function switchTrack(track, index) {
+            const pill = document.getElementById('track-pill');
+            const btnBrand = document.getElementById('btn-track-brand');
+            const btnDigital = document.getElementById('btn-track-digital');
+            const btnContent = document.getElementById('btn-track-content');
+
+            const detailsBrand = document.getElementById('details-brand');
+            const detailsDigital = document.getElementById('details-digital');
+            const detailsContent = document.getElementById('details-content');
+
+            const visualTitle = document.getElementById('visual-card-title');
+            const visualDesc = document.getElementById('visual-card-desc');
+
+            // Slide pill highlight (each tab takes 33.333% width)
+            pill.style.transform = `translateX(calc(${index * 100}% + ${index * 2}px))`;
+
+            // Reset text colors
+            [btnBrand, btnDigital, btnContent].forEach(btn => {
+                btn.classList.remove('text-white', 'dark:text-zinc-900');
+                btn.classList.add('text-[#004C4C]', 'dark:text-white/70');
+            });
+
+            // Set active button color
+            const activeBtn = [btnBrand, btnDigital, btnContent][index];
+            activeBtn.classList.add('text-white', 'dark:text-zinc-900');
+            activeBtn.classList.remove('text-[#004C4C]', 'dark:text-white/70');
+
+            // Toggle details sections
+            [detailsBrand, detailsDigital, detailsContent].forEach(div => div.classList.add('hidden'));
+            const activeDetails = [detailsBrand, detailsDigital, detailsContent][index];
+            activeDetails.classList.remove('hidden');
+
+            // Customize the right visual card content based on track
+            if (track === 'brand') {
+                visualTitle.textContent = "Production Quality";
+                visualDesc.textContent = "Every brand visual mark and design asset goes through a detailed mentoring process to verify corporate readiness and print-level quality.";
+            } else if (track === 'digital') {
+                visualTitle.textContent = "Deploy Details";
+                visualDesc.textContent = "We compile lightweight HTML/CSS/JS components, optimize graphics, perform responsiveness checks, and deploy to free static hosting systems.";
+            } else {
+                visualTitle.textContent = "Campaign Focus";
+                visualDesc.textContent = "We capture, edit, and organize media packages mapped to modern aspect ratios (9:16 vertical focus) to boost engagement immediately.";
+            }
+        }
+
+    </script>
+</body>
+
+</html>

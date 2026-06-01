@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'blend Mission Lab ✨ Where Tiznit Creates</title>
+    <meta name="description"
+        content="L'blend Mission Lab is a youth-powered creative production platform bridging local needs with creative missions.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&family=Cairo:wght@200;300;400;600;700;900&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        // On page load, apply theme immediately before render
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        display: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        lab: {
+                            50: '#FAF9F6', // L'blend light background / cream
+                            100: '#F5F5F0',
+                            500: '#004C4C', // L'blend Teal
+                            600: '#E5D548', // L'blend Yellow
+                            900: '#003C3C', // Darker Teal
+                            950: '#001A1A', // Deepest Teal
+                        },
+                        brand: {
+                            teal: '#004C4C',
+                            gold: '#E5D548',
+                            yellow: '#E5D548',
+                            sand: '#FAF9F6',
+                            darkTeal: '#003C3C',
+                        }
+                    },
+                    animation: {
+                        'marquee': 'marquee 25s linear infinite',
+                        'marquee2': 'marquee2 25s linear infinite',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        marquee2: {
+                            '0%': { transform: 'translateX(100%)' },
+                            '100%': { transform: 'translateX(0%)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #004c4c;
+            overflow-x: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* L'blend core custom utility classes */
+        .lblend-btn-primary {
+            background-color: #004C4C !important;
+            color: #ffffff !important;
+            border-style: solid !important;
+            border-left-width: 5px !important;
+            border-color: #E5D548 !important;
+            border-radius: 0px !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+        .lblend-btn-primary:hover {
+            color: #004C4C !important;
+            background-color: #E5D548 !important;
+            border-left-width: 10px !important;
+            border-color: #004C4C !important;
+        }
+
+        .lblend-btn-secondary {
+            background-color: #E5D548 !important;
+            color: #004C4C !important;
+            border-style: solid !important;
+            border-left-width: 5px !important;
+            border-color: #004C4C !important;
+            border-radius: 0px !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+        .lblend-btn-secondary:hover {
+            color: #ffffff !important;
+            background-color: #004C4C !important;
+            border-left-width: 10px !important;
+            border-color: #E5D548 !important;
+        }
+
+        .lblend-btn-outline {
+            background-color: transparent !important;
+            color: #004C4C !important;
+            border: 2px solid #004C4C !important;
+            border-left-width: 5px !important;
+            border-color: #E5D548 !important;
+            border-radius: 0px !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+        .lblend-btn-outline:hover {
+            color: #ffffff !important;
+            background-color: #004C4C !important;
+            border-color: #004C4C !important;
+            border-left-width: 10px !important;
+            border-left-color: #E5D548 !important;
+        }
+
+        .lblend-card {
+            background-color: #ffffff !important;
+            color: #004C4C !important;
+            border-style: solid !important;
+            border-width: 5px !important;
+            border-color: #E5D548 !important;
+            border-radius: 0px !important;
+        }
+        .lblend-card-teal {
+            background-color: #004C4C !important;
+            color: #ffffff !important;
+            border-style: solid !important;
+            border-width: 5px !important;
+            border-color: #E5D548 !important;
+            border-radius: 0px !important;
+        }
+
+        .lblend-heading {
+            background-color: #E5D548 !important;
+            color: #004C4C !important;
+            border-style: solid !important;
+            border-bottom-width: 0px !important;
+            border-left-width: 5px !important;
+            border-color: #004C4C !important;
+            padding: 10px 20px !important;
+            border-radius: 0px !important;
+            display: inline-block;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Reset roundness to match block design */
+        .rounded-full, 
+        .rounded-3xl, 
+        .rounded-2xl, 
+        .rounded-xl, 
+        .rounded-lg, 
+        .rounded-md,
+        .rounded-[40px],
+        .rounded-[32px],
+        .rounded-[28px],
+        .rounded-[24px] {
+            border-radius: 0px !important;
+        }
+
+        .glass-panel {
+            background: #ffffff;
+            border: 1px solid rgba(0, 76, 76, 0.15);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Reveal delay variants */
+        .reveal.delay-100 {
+            transition-delay: 100ms;
+        }
+
+        .reveal.delay-200 {
+            transition-delay: 200ms;
+        }
+
+        .reveal.delay-300 {
+            transition-delay: 300ms;
+        }
+
+        .reveal.delay-400 {
+            transition-delay: 400ms;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #004C4C, #E5D548);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-pattern {
+            background-image: radial-gradient(rgba(0, 76, 76, 0.07) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* Hide scrollbar for clean horizontal scrollers */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Shimmer animation for CTA button */
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-200%);
+            }
+
+            100% {
+                transform: translateX(200%);
+            }
+        }
+
+        /* Blob animation delay helpers */
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+
+        /* FAQ accordion */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
+        }
+
+        .faq-answer.open {
+            max-height: 500px;
+        }
+
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-icon.open {
+            transform: rotate(45deg);
+        }
+
+        /* Scrollbar hide utility */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* SPA Page Transitions */
+        .view-page {
+            display: none;
+        }
+        .view-page.active-view {
+            display: block;
+            animation: viewFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes viewFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Dark Mode Overrides */
+        .dark body {
+            background-color: #051414 !important;
+            color: #FAF9F6 !important;
+        }
+        .dark main {
+            background-color: #051414 !important;
+            color: #FAF9F6 !important;
+        }
+        .dark .bg-white {
+            background-color: #0a2020 !important;
+        }
+        .dark .bg-\[\#FAF9F6\] {
+            background-color: #051414 !important;
+        }
+        .dark .bg-zinc-900 {
+            background-color: #030a0a !important;
+        }
+        .dark .lblend-card {
+            background-color: #0a2020 !important;
+            color: #FAF9F6 !important;
+            border-color: #E5D548 !important;
+        }
+        .dark .lblend-card-teal {
+            background-color: #051818 !important;
+            color: #FAF9F6 !important;
+            border-color: #E5D548 !important;
+        }
+        .dark .lblend-heading {
+            background-color: #E5D548 !important;
+            color: #051414 !important;
+            border-color: #051414 !important;
+        }
+        .dark .text-\[\#004C4C\] {
+            color: #FAF9F6 !important;
+        }
+        .dark .text-\[\#004C4C\]\/80 {
+            color: rgba(250, 249, 246, 0.8) !important;
+        }
+        .dark .text-\[\#004C4C\]\/70 {
+            color: rgba(250, 249, 246, 0.7) !important;
+        }
+        .dark .text-\[\#004C4C\]\/20 {
+            color: rgba(250, 249, 246, 0.2) !important;
+        }
+        .dark .border-\[\#004C4C\]\/25 {
+            border-color: rgba(250, 249, 246, 0.25) !important;
+        }
+        .dark .border-\[\#004C4C\]\/20 {
+            border-color: rgba(250, 249, 246, 0.2) !important;
+        }
+        .dark .border-\[\#004C4C\]\/15 {
+            border-color: rgba(250, 249, 246, 0.15) !important;
+        }
+        .dark .border-\[\#004C4C\]\/10 {
+            border-color: rgba(250, 249, 246, 0.1) !important;
+        }
+        .dark .hover\:border-\[\#004C4C\]:hover {
+            border-color: #E5D548 !important;
+        }
+        .dark .hover\:bg-\[\#FAF9F6\]:hover {
+            background-color: #0a2020 !important;
+        }
+        .dark .text-zinc-600 {
+            color: #d4d4d8 !important;
+        }
+        .dark .text-zinc-400 {
+            color: #a1a1aa !important;
+        }
+        .dark .text-zinc-500 {
+            color: #71717a !important;
+        }
+        .dark .bg-zinc-50 {
+            background-color: #0d2828 !important;
+        }
+        .dark .bg-zinc-100 {
+            background-color: #0d2828 !important;
+        }
+        .dark .border-zinc-100 {
+            border-color: #123838 !important;
+        }
+        .dark .border-zinc-200 {
+            border-color: #123838 !important;
+        }
+        .dark .lblend-btn-outline {
+            color: #FAF9F6 !important;
+            border-color: #FAF9F6 !important;
+        }
+        .dark .lblend-btn-outline:hover {
+            color: #051414 !important;
+            background-color: #FAF9F6 !important;
+        }
+        .dark .faq-item {
+            background-color: #0a2020 !important;
+            border-color: rgba(250, 249, 246, 0.2) !important;
+        }
+        .dark .faq-item:hover {
+            border-color: #E5D548 !important;
+        }
+        .dark .faq-icon {
+            background-color: #0a2020 !important;
+            border-color: #FAF9F6 !important;
+        }
+        .dark input, .dark select, .dark textarea {
+            background-color: #051414 !important;
+            border-color: rgba(250, 249, 246, 0.2) !important;
+            color: #FAF9F6 !important;
+        }
+        .dark input:focus, .dark select:focus, .dark textarea:focus {
+            border-color: #E5D548 !important;
+        }
+        .dark input::placeholder, .dark textarea::placeholder {
+            color: rgba(250, 249, 246, 0.3) !important;
+        }
+        .dark .text-gradient {
+            background: linear-gradient(135deg, #E5D548, #FAF9F6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .dark footer {
+            background-color: #030d0d !important;
+        }
+
+        /* Navbar theme adaptability */
+        #navbar-bg {
+            background-color: #001A1A; /* default dark */
+        }
+        .dark #navbar-bg {
+            background-color: #030d0d !important;
+        }
+        /* When light mode (i.e. document does NOT have class 'dark') */
+        html:not(.dark) #navbar-bg {
+            background-color: #ffffff !important;
+            border-bottom: 1px solid rgba(0, 76, 76, 0.1);
+        }
+        html:not(.dark) #navbar-inner a.text-zinc-400 {
+            color: #004C4C !important;
+        }
+        html:not(.dark) #navbar-inner a.text-zinc-400:hover {
+            color: #004C4C !important;
+            background-color: rgba(0, 76, 76, 0.05) !important;
+        }
+        html:not(.dark) #navbar-inner a.text-white {
+            color: #004C4C !important;
+            background-color: rgba(0, 76, 76, 0.1) !important;
+        }
+        html:not(.dark) #navbar-inner .bg-white\/5 {
+            background-color: rgba(0, 76, 76, 0.05) !important;
+            border-color: rgba(0, 76, 76, 0.1) !important;
+        }
+        html:not(.dark) #navbar-inner .text-white {
+            color: #004C4C !important;
+        }
+        html:not(.dark) #navbar-inner .hover\:bg-white\/10:hover {
+            background-color: rgba(0, 76, 76, 0.1) !important;
+        }
+        html:not(.dark) #navbar-inner .border-white\/20 {
+            border-color: rgba(0, 76, 76, 0.2) !important;
+        }
+        html:not(.dark) #navbar-inner .bg-white {
+            background-color: #004C4C !important;
+            color: #ffffff !important;
+        }
+        html:not(.dark) #navbar-inner .bg-white:hover {
+            background-color: #E5D548 !important;
+            color: #004C4C !important;
+        }
+        html:not(.dark) #menu-icon {
+            color: #004C4C !important;
+        }
+        html:not(.dark) #mobile-menu {
+            background-color: #ffffff !important;
+        }
+        html:not(.dark) #mobile-menu .mobile-link {
+            color: #004C4C !important;
+        }
+        html:not(.dark) #mobile-menu .mobile-link:hover {
+            color: #E5D548 !important;
+        }
+        html:not(.dark) #mobile-menu .mobile-link.text-\[\#E5D548\] {
+            color: #004C4C !important;
+            font-weight: 900;
+        }
+        html:not(.dark) #mobile-menu .bg-white {
+            background-color: #004C4C !important;
+            color: #ffffff !important;
+        }
+        html:not(.dark) #mobile-menu .bg-lab-500 {
+            background-color: #E5D548 !important;
+            color: #004C4C !important;
+        }
+        html:not(.dark) #mobile-theme-row {
+            border-color: rgba(0, 76, 76, 0.1) !important;
+        }
+        html:not(.dark) #mobile-theme-row span {
+            color: #004C4C !important;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-lab-500 selection:text-white">
+
+    <!-- background glows -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none mix-blend-screen opacity-50">
+        <div
+            class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-lab-500 rounded-full mix-blend-screen filter blur-[128px] animate-blob">
+        </div>
+        <div
+            class="absolute top-[20%] right-[-10%] w-96 h-96 bg-yellow-500 rounded-full mix-blend-screen filter blur-[128px] animate-blob animation-delay-2000">
+        </div>
+        <div
+            class="absolute bottom-[-20%] left-[20%] w-96 h-96 bg-purple-500 rounded-full mix-blend-screen filter blur-[128px] animate-blob animation-delay-4000">
+        </div>
+    </div>
+
+    <!-- 1. NAVBAR -->
+    <header class="fixed w-full z-50 transition-all duration-500 ease-in-out border-b border-transparent" id="navbar">
+        <div class="absolute inset-0 bg-lab-950/80 backdrop-blur-xl opacity-0 transition-opacity duration-500 border-b border-white/5"
+            id="navbar-bg"></div>
+        <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between relative z-10 transition-all duration-500"
+            id="navbar-inner">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-4 group">
+                <img src="logo.png" alt="L'blend Logo" class="w-12 h-12 object-contain group-hover:rotate-6 transition-transform duration-300">
+                <div class="font-display tracking-tight text-white flex flex-col justify-center">
+                    <span
+                        class="block text-xl font-bold leading-none mb-1 group-hover:text-zinc-200 transition-colors">L'BLEND</span>
+                    <span
+                        class="text-[10px] text-zinc-400 font-mono tracking-[0.2em] uppercase leading-none group-hover:text-lab-500 transition-colors">Mission
+                        Lab</span>
+                </div>
+            </a>
+
+                        <!-- Desktop Links -->
+            <nav
+                class="hidden lg:flex items-center gap-1 bg-white/5 px-2 py-1 border border-white/10 backdrop-blur-md">
+                <a href="index.html" id="nav-link-home"
+                    class="px-5 py-2 text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition-colors">Home</a>
+                <a href="services.html" id="nav-link-services"
+                    class="px-5 py-2 text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition-colors">Services</a>
+                <a href="faq.html" id="nav-link-faq"
+                    class="px-5 py-2 text-sm font-medium text-white bg-white/10 transition-colors">FAQ</a>
+                <a href="contact.html" id="nav-link-contact"
+                    class="px-5 py-2 text-sm font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition-colors">Contact</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="hidden lg:flex items-center gap-3">
+                <!-- Theme Toggle Desktop -->
+                <button id="theme-toggle" class="w-10 h-10 border border-white/20 flex items-center justify-center text-zinc-300 hover:text-white hover:border-white transition-all bg-white/5 hover:bg-white/10" aria-label="Toggle theme">
+                    <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                    <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                </button>
+                <a href="contact.html"
+                    class="text-sm font-semibold text-white px-5 py-2.5 hover:bg-white/10 transition-colors border border-white/20">
+                    Join as Creator
+                </a>
+                <a href="contact.html"
+                    class="bg-white text-black px-6 py-2.5 text-sm font-bold hover:bg-[#E5D548] hover:text-[#004C4C] transition-all">
+                    Submit a Mission
+                </a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button class="lg:hidden text-zinc-300 hover:text-white p-2 relative z-50 transition-colors"
+                id="mobile-menu-btn" aria-label="Toggle menu">
+                <i data-lucide="menu" class="w-8 h-8" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div class="fixed inset-0 bg-lab-950/95 backdrop-blur-2xl z-40 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] opacity-0 pointer-events-none translate-y-[-20px]"
+            id="mobile-menu">
+            <div class="h-full flex flex-col justify-center px-8 pb-24 max-w-sm mx-auto w-full">
+                                <div class="space-y-6 flex flex-col mt-12 mb-12">
+                    <a href="index.html" id="mobile-link-home"
+                        class="mobile-link text-3xl font-display font-bold text-zinc-400 hover:text-white transition-colors">Home</a>
+                    <a href="services.html" id="mobile-link-services"
+                        class="mobile-link text-3xl font-display font-bold text-zinc-400 hover:text-white transition-colors">Services</a>
+                    <a href="faq.html" id="mobile-link-faq"
+                        class="mobile-link text-3xl font-display font-bold text-[#E5D548] transition-colors">FAQ</a>
+                    <a href="contact.html" id="mobile-link-contact"
+                        class="mobile-link text-3xl font-display font-bold text-zinc-400 hover:text-white transition-colors">Contact</a>
+                </div>
+                <div class="flex items-center justify-between mb-6 pb-6 border-b border-white/10" id="mobile-theme-row">
+                    <span class="text-sm font-mono tracking-widest text-zinc-400 uppercase">Appearance</span>
+                    <button id="mobile-theme-toggle" class="w-10 h-10 border border-white/20 flex items-center justify-center text-zinc-300 hover:text-white hover:border-white transition-all bg-white/5" aria-label="Toggle theme">
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                        <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                    </button>
+                </div>
+                <div class="flex flex-col gap-4 border-t border-white/10 pt-8">
+                    <a href="contact.html"
+                        class="mobile-link bg-white text-black text-center px-6 py-4 text-lg font-bold hover:bg-zinc-200 transition-colors">Submit
+                        a Mission</a>
+                    <a href="contact.html"
+                        class="mobile-link bg-lab-500 text-white text-center px-6 py-4 text-lg font-bold hover:bg-lab-600 transition-colors">Join
+                        as Creator</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+<!-- 12.5 FAQ SECTION -->
+        <section id="faq" class="py-32 bg-white border-t border-[#004C4C]/15 relative overflow-hidden text-[#004C4C]">
+            <!-- Ambient glow background -->
+            <div
+                class="absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_70%_50%,rgba(229,213,72,0.04),transparent)] pointer-events-none">
+            </div>
+            <!-- Subtle grid texture -->
+            <div
+                class="absolute inset-0 bg-[linear-gradient(rgba(0,76,76,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(0,76,76,0.015)_1px,transparent_1px)] bg-[size:48px_48px] pointer-events-none">
+            </div>
+
+            <div class="max-w-4xl mx-auto px-6 relative z-10">
+                <div class="text-center mb-20 reveal">
+                    <span class="lblend-heading mb-6 text-xs uppercase tracking-widest font-mono flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 bg-[#004C4C]"></span>
+                        Got Questions?
+                    </span>
+                    <h2 class="text-4xl md:text-6xl font-display font-black text-[#004C4C] tracking-tight mb-6 uppercase">Frequently
+                        <span class="text-gradient">Asked</span></h2>
+                    <p class="text-xl text-[#004C4C]/80 font-normal max-w-2xl mx-auto leading-relaxed">Everything clients and
+                        creators need to know before plugging into the Mission Lab engine.</p>
+                </div>
+
+                <div class="space-y-4 reveal">
+
+                    <!-- FAQ 1 -->
+                    <div
+                        class="faq-item bg-white border-4 border-[#004C4C]/25 hover:border-[#004C4C] transition-all duration-300 overflow-hidden shadow-md">
+                        <button onclick="toggleFaq(this)"
+                            class="w-full flex items-center justify-between p-6 md:p-8 text-left group">
+                            <span
+                                class="text-lg md:text-xl font-display font-bold text-[#004C4C] group-hover:text-[#E5D548]/90 transition-colors pr-4 uppercase">How
+                                do I submit a mission as a local business?</span>
+                            <div
+                                class="faq-icon w-8 h-8 bg-white border-2 border-[#004C4C] flex items-center justify-center shrink-0 group-hover:bg-[#004C4C] group-hover:text-white transition-all">
+                                <i data-lucide="plus"
+                                    class="w-4 h-4 text-[#004C4C] group-hover:text-white transition-colors"></i>
+                            </div>
+                        </button>
+                        <div class="faq-answer px-6 md:px-8">
+                            <p class="text-[#004C4C]/80 font-normal leading-relaxed pb-8">Simply click "Submit a Mission" on
+                                our website. Describe your need — whether it's branding, a website, social media
+                                content, or event coverage. Our team will review the brief, structure it into a clear
+                                mission, and match it with the right youth squad. The whole intake-to-kickoff process
+                                typically takes less than a week.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div
+                        class="faq-item bg-white border-4 border-[#004C4C]/25 hover:border-[#004C4C] transition-all duration-300 overflow-hidden shadow-md">
+                        <button onclick="toggleFaq(this)"
+                            class="w-full flex items-center justify-between p-6 md:p-8 text-left group">
+                            <span
+                                class="text-lg md:text-xl font-display font-bold text-[#004C4C] group-hover:text-[#E5D548]/90 transition-colors pr-4 uppercase">Do
+                                I need to be a professional to join as a creator?</span>
+                            <div
+                                class="faq-icon w-8 h-8 bg-white border-2 border-[#004C4C] flex items-center justify-center shrink-0 group-hover:bg-[#004C4C] group-hover:text-white transition-all">
+                                <i data-lucide="plus"
+                                    class="w-4 h-4 text-[#004C4C] group-hover:text-white transition-colors"></i>
+                            </div>
+                        </button>
+                        <div class="faq-answer px-6 md:px-8">
+                            <p class="text-[#004C4C]/80 font-normal leading-relaxed pb-8">Not at all. Mission Lab is designed
+                                for youth who are still learning. If you have basic skills in design, development,
+                                photography, video, or content creation, you're ready. You'll be placed in missions
+                                based on your level, paired with mentors, and guided through a structured production
+                                workflow. The goal is to learn by building real things.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div
+                        class="faq-item bg-white border-4 border-[#004C4C]/25 hover:border-[#004C4C] transition-all duration-300 overflow-hidden shadow-md">
+                        <button onclick="toggleFaq(this)"
+                            class="w-full flex items-center justify-between p-6 md:p-8 text-left group">
+                            <span
+                                class="text-lg md:text-xl font-display font-bold text-[#004C4C] group-hover:text-[#E5D548]/90 transition-colors pr-4 uppercase">What
+                                does a typical mission timeline look like?</span>
+                            <div
+                                class="faq-icon w-8 h-8 bg-white border-2 border-[#004C4C] flex items-center justify-center shrink-0 group-hover:bg-[#004C4C] group-hover:text-white transition-all">
+                                <i data-lucide="plus"
+                                    class="w-4 h-4 text-[#004C4C] group-hover:text-white transition-colors"></i>
+                            </div>
+                        </button>
+                        <div class="faq-answer px-6 md:px-8">
+                            <p class="text-[#004C4C]/80 font-normal leading-relaxed pb-8">Most missions run between 1–4 weeks
+                                depending on complexity. A branding mission might take 2–3 weeks, while a landing page
+                                can be delivered in under 2 weeks. Event coverage is typically on-site with a 3–5 day
+                                post-production window. We follow an agile sprint methodology — transparent, iterative,
+                                and structured.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div
+                        class="faq-item bg-white border-4 border-[#004C4C]/25 hover:border-[#004C4C] transition-all duration-300 overflow-hidden shadow-md">
+                        <button onclick="toggleFaq(this)"
+                            class="w-full flex items-center justify-between p-6 md:p-8 text-left group">
+                            <span
+                                class="text-lg md:text-xl font-display font-bold text-[#004C4C] group-hover:text-[#E5D548]/90 transition-colors pr-4 uppercase">Is
+                                this a free service or do clients pay?</span>
+                            <div
+                                class="faq-icon w-8 h-8 bg-white border-2 border-[#004C4C] flex items-center justify-center shrink-0 group-hover:bg-[#004C4C] group-hover:text-white transition-all">
+                                <i data-lucide="plus"
+                                    class="w-4 h-4 text-[#004C4C] group-hover:text-white transition-colors"></i>
+                            </div>
+                        </button>
+                        <div class="faq-answer px-6 md:px-8">
+                            <p class="text-[#004C4C]/80 font-normal leading-relaxed pb-8">Mission Lab operates on a hybrid
+                                model. Some missions are supported by institutional funding or sponsorships (especially
+                                for cooperatives and non-profits), while others involve a project fee that is
+                                significantly lower than market rates. The fees help fund youth stipends, tooling, and
+                                mentorship programs. Every dirham goes back into the ecosystem.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 5 -->
+                    <div
+                        class="faq-item bg-white border-4 border-[#004C4C]/25 hover:border-[#004C4C] transition-all duration-300 overflow-hidden shadow-md">
+                        <button onclick="toggleFaq(this)"
+                            class="w-full flex items-center justify-between p-6 md:p-8 text-left group">
+                            <span
+                                class="text-lg md:text-xl font-display font-bold text-[#004C4C] group-hover:text-[#E5D548]/90 transition-colors pr-4 uppercase">How
+                                is Mission Lab different from a traditional agency?</span>
+                            <div
+                                class="faq-icon w-8 h-8 bg-white border-2 border-[#004C4C] flex items-center justify-center shrink-0 group-hover:bg-[#004C4C] group-hover:text-white transition-all">
+                                <i data-lucide="plus"
+                                    class="w-4 h-4 text-[#004C4C] group-hover:text-white transition-colors"></i>
+                            </div>
+                        </button>
+                        <div class="faq-answer px-6 md:px-8">
+                            <p class="text-[#004C4C]/80 font-normal leading-relaxed pb-8">We are not an agency — we're a
+                                production ecosystem. Traditional agencies sell services. We deploy structured missions
+                                that simultaneously solve client needs and develop local youth talent. Every project is
+                                a two-sided output: the client gets premium creative work, and the youth squad gains
+                                real-world portfolio pieces, mentorship, and financial support. We're building careers,
+                                not just deliverables.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 6 -->
+                    <div
+                        class="faq-item bg-white border-4 border-[#004C4C]/25 hover:border-[#004C4C] transition-all duration-300 overflow-hidden shadow-md">
+                        <button onclick="toggleFaq(this)"
+                            class="w-full flex items-center justify-between p-6 md:p-8 text-left group">
+                            <span
+                                class="text-lg md:text-xl font-display font-bold text-[#004C4C] group-hover:text-[#E5D548]/90 transition-colors pr-4 uppercase">Can
+                                I partner with Mission Lab as an institution or sponsor?</span>
+                            <div
+                                class="faq-icon w-8 h-8 bg-white border-2 border-[#004C4C] flex items-center justify-center shrink-0 group-hover:bg-[#004C4C] group-hover:text-white transition-all">
+                                <i data-lucide="plus"
+                                    class="w-4 h-4 text-[#004C4C] group-hover:text-white transition-colors"></i>
+                            </div>
+                        </button>
+                        <div class="faq-answer px-6 md:px-8">
+                            <p class="text-[#004C4C]/80 font-normal leading-relaxed pb-8">Absolutely. We actively seek
+                                institutional partners, municipal bodies, regional development councils, and sponsors.
+                                Partnerships can range from co-designing long-term mission programs to directly funding
+                                youth creator stipends and equipment. Reach out at <a
+                                    href="mailto:partners@lblendlab.ma"
+                                    class="text-[#004C4C] hover:underline font-bold">partners@lblendlab.ma</a> to start a
+                                conversation.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="cta" class="py-40 relative bg-[#004C4C] overflow-hidden border-t border-[#E5D548]/20 text-white">
+            <!-- Dramatic ambient core -->
+            <div
+                class="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_120%,rgba(229,213,72,0.15),transparent)] pointer-events-none">
+            </div>
+
+            <div class="relative max-w-5xl mx-auto px-6 text-center z-10">
+                <!-- Status Pill -->
+                <div
+                    class="reveal mb-10 inline-flex items-center justify-center p-1 pr-4 bg-white/5 border border-white/10">
+                    <span class="w-8 h-8 bg-[#E5D548]/10 flex items-center justify-center mr-3 border border-[#E5D548]/20">
+                        <span
+                            class="w-2.5 h-2.5 bg-[#E5D548] animate-[pulse_2s_ease-in-out_infinite]"></span>
+                    </span>
+                    <span class="text-zinc-200 text-xs font-mono tracking-widest uppercase font-bold">The Engine is Running</span>
+                </div>
+
+                <h2
+                    class="reveal text-5xl md:text-7xl lg:text-8xl font-display font-black text-white mb-8 tracking-tighter leading-[0.9] uppercase">
+                    Ready to turn your next need into a <span
+                        class="text-[#E5D548] block sm:inline">mission?</span>
+                </h2>
+
+                <p
+                    class="reveal delay-100 text-xl md:text-2xl text-zinc-200 font-normal mb-16 max-w-3xl mx-auto leading-relaxed">
+                    Whether you want creative support for a local project or want to grow as a youth creator, Mission
+                    Lab is where ideas move into action.
+                </p>
+
+                <!-- CTA Actions -->
+                <div
+                    class="reveal delay-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-6">
+                    <!-- Client Action -->
+                    <a href="#contact"
+                        class="lblend-btn-secondary px-8 py-5 font-bold text-lg flex justify-center items-center gap-2 group shadow-xl">
+                        <i data-lucide="rocket" class="w-5 h-5"></i>
+                        <span>Submit a Mission</span>
+                    </a>
+
+                    <!-- Divider for md and up -->
+                    <span class="hidden sm:block text-zinc-300 font-mono text-sm italic">or</span>
+
+                    <!-- Creator Action -->
+                    <a href="#contact"
+                        class="bg-transparent text-white border-2 border-white px-8 py-5 font-bold text-lg hover:bg-white hover:text-[#004C4C] hover:border-white transition-all duration-300 flex justify-center items-center gap-2">
+                        <i data-lucide="user-plus" class="w-5 h-5 text-white group-hover:text-[#004C4C] transition-colors"></i>
+                        <span>Join as Creator</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bottom structural element blending to footer -->
+            <div
+                class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#E5D548]/50 to-transparent opacity-50">
+            </div>
+        </section>
+    </main>
+
+    <!-- 13. FOOTER -->
+    <footer class="bg-[#004C4C] border-t-4 border-[#E5D548] pt-24 pb-12 relative overflow-hidden text-white">
+        <!-- Ambient graphic -->
+        <div
+            class="absolute top-0 right-0 w-[800px] h-[800px] bg-[radial-gradient(ellipse_at_top_right,rgba(229,213,72,0.04),transparent_50%)] pointer-events-none">
+        </div>
+        <div
+            class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[radial-gradient(ellipse_at_bottom_left,rgba(255,255,255,0.02),transparent_50%)] pointer-events-none">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <!-- Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8 mb-20">
+
+                <!-- Brand & Mission (Col span 4) -->
+                <div class="md:col-span-12 lg:col-span-4">
+                    <a href="index.html" class="inline-flex items-center gap-3 mb-8 group">
+                        <img src="logo.png" alt="L'blend Logo" class="w-10 h-10 object-contain group-hover:rotate-6 transition-transform duration-300">
+                        <div class="font-display font-bold tracking-tight text-white leading-none">
+                            <span class="block text-xl">L'BLEND</span>
+                            <span class="text-[10px] text-[#E5D548] font-mono tracking-widest uppercase group-hover:text-white transition-colors">Mission
+                                Lab</span>
+                        </div>
+                    </a>
+                    <p class="text-white/70 font-light leading-relaxed max-w-sm mb-8">
+                        The production engine of L'blend Creative Space. We turn local needs into strategic missions,
+                        executed entirely by the youth of Tiznit, Morocco.
+                    </p>
+                    <div class="flex gap-2">
+                        <a href="https://www.facebook.com/Lblend37/" target="_blank" rel="noopener noreferrer"
+                            class="w-12 h-12 bg-[#E5D548] hover:bg-[#FAF9F6] text-[#004C4C] flex items-center justify-center transition-all duration-300 shadow-sm"
+                            aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#004C4C" class="w-5 h-5">
+                                <path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.378 14.192 5 15.115 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/lblend37/" target="_blank" rel="noopener noreferrer"
+                            class="w-12 h-12 bg-[#E5D548] hover:bg-[#FAF9F6] text-[#004C4C] flex items-center justify-center transition-all duration-300 shadow-sm"
+                            aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#004C4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="https://twitter.com/lblend37" target="_blank" rel="noopener noreferrer"
+                            class="w-12 h-12 bg-[#E5D548] hover:bg-[#FAF9F6] text-[#004C4C] flex items-center justify-center transition-all duration-300 shadow-sm"
+                            aria-label="Twitter">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#004C4C" class="w-5 h-5">
+                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.youtube.com/@Lblend37" target="_blank" rel="noopener noreferrer"
+                            class="w-12 h-12 bg-[#E5D548] hover:bg-[#FAF9F6] text-[#004C4C] flex items-center justify-center transition-all duration-300 shadow-sm"
+                            aria-label="YouTube">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#004C4C" class="w-5 h-5">
+                                <path d="M23.498 6.163a3.003 3.003 0 00-2.11-2.11C19.518 3.545 12 3.545 12 3.545s-7.518 0-9.388.507a3.003 3.003 0 00-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 002.11 2.11c1.87.507 9.388.507 9.388.507s7.518 0 9.388-.507a3.003 3.003 0 002.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Nav Links (Col span 2) -->
+                <div class="md:col-span-4 lg:col-span-2">
+                    <h4 class="text-white font-bold font-display tracking-wide mb-6">Platform</h4>
+                    <ul class="space-y-4 text-sm font-light">
+                        <li><a href="index.html"
+                                class="text-white/70 hover:text-[#E5D548] hover:translate-x-1 inline-block transition-transform duration-300">What
+                                is the Lab?</a></li>
+                        <li><a href="services.html"
+                                class="text-white/70 hover:text-[#E5D548] hover:translate-x-1 inline-block transition-transform duration-300">Production
+                                Engine</a></li>
+                        <li><a href="services.html"
+                                class="text-white/70 hover:text-[#E5D548] hover:translate-x-1 inline-block transition-transform duration-300">Services</a>
+                        </li>
+                        <li><a href="index.html"
+                                class="text-white/70 hover:text-[#E5D548] hover:translate-x-1 inline-block transition-transform duration-300">Impact
+                                Stats</a></li>
+                        <li><a href="services.html"
+                                class="text-white/70 hover:text-[#E5D548] hover:translate-x-1 inline-block transition-transform duration-300">Partnerships</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- HQ Info (Col span 2) -->
+                <div class="md:col-span-4 lg:col-span-2">
+                    <h4 class="text-white font-bold font-display tracking-wide mb-6">Headquarters</h4>
+                    <address class="not-italic text-sm text-white/70 font-light space-y-4">
+                        <p class="leading-relaxed">
+                            <strong class="text-white font-semibold">L'blend Creative Space</strong><br>
+                            Avenue Al Maghrib Al Arabi<br>
+                            Tiznit 85000, Morocco
+                        </p>
+                        <a href="mailto:missions@lblend.ma"
+                            class="inline-flex flex-row items-center gap-2 hover:text-[#E5D548] transition-colors pt-2 border-t border-white/10 w-full mt-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-white/50"></i>
+                            missions@lblend.ma
+                        </a>
+                    </address>
+                </div>
+
+                <!-- Newsletter / Dispatch (Col span 4) -->
+                <div class="md:col-span-4 lg:col-span-4 lg:pl-10">
+                    <div class="bg-[#003C3C] p-8 border-2 border-[#E5D548] backdrop-blur-sm">
+                        <h4 class="text-white font-bold font-display tracking-wide mb-3 flex items-center gap-2">
+                            <i data-lucide="bell-ring" class="w-4 h-4 text-[#E5D548]"></i>
+                            The Mission Dispatch
+                        </h4>
+                        <p class="text-white/70 text-sm font-light mb-6 leading-relaxed">
+                            Get updates on new missions, portfolio releases, and youth impact stories from Tiznit.
+                        </p>
+                        <form class="flex flex-col gap-3">
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                    <i data-lucide="mail" class="w-4 h-4 text-white/50"></i>
+                                </div>
+                                <input type="email" placeholder="Email address"
+                                    class="w-full bg-[#004C4C] border-2 border-white/20 py-3 pl-11 pr-4 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-[#E5D548] transition-colors">
+                            </div>
+                            <button type="button"
+                                class="lblend-btn-secondary w-full py-3 px-4 text-sm font-bold flex items-center justify-center gap-2">
+                                Subscribe <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Copyright Bar -->
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 pt-8 border-t border-white/10">
+                <div class="flex items-center gap-2 text-white/40 text-xs font-mono uppercase tracking-widest">
+                    <span>&copy; 2026 L'blend</span>
+                    <span class="w-1 h-1 bg-white/20"></span>
+                    <span>All rights reserved</span>
+                </div>
+
+                <div class="flex items-center gap-6 text-sm text-white/40 font-light">
+                    <a href="#" class="hover:text-[#E5D548] transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-[#E5D548] transition-colors">Terms of Service</a>
+                </div>
+
+                <div class="flex items-center gap-2 text-white/40 text-xs font-mono">
+                    Built in <i data-lucide="map-pin" class="w-3 h-3 text-[#E5D548] inline mx-0.5"></i> Tiznit, MA
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Initialize icons & interactions -->
+    <script>
+
+        // Init Lucide icons
+        lucide.createIcons();
+
+        // Reveal animations equivalent to Framer Motion subtle reveals
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Navbar interactions
+        const navbarInner = document.getElementById('navbar-inner');
+        const navbarBg = document.getElementById('navbar-bg');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                // Scrolled state
+                navbarInner.classList.remove('h-24');
+                navbarInner.classList.add('h-20');
+                navbarBg.classList.remove('opacity-0');
+                navbarBg.classList.add('opacity-100');
+            } else {
+                // Hero state
+                navbarInner.classList.remove('h-20');
+                navbarInner.classList.add('h-24');
+                navbarBg.classList.add('opacity-0');
+                navbarBg.classList.remove('opacity-100');
+            }
+        });
+
+        // Mobile Menu interactions
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        const toggleMenu = () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-[-20px]');
+                mobileMenu.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                document.body.style.overflow = 'hidden';
+                mobileMenuBtn.innerHTML = '<i data-lucide="x" class="w-8 h-8"></i>';
+                lucide.createIcons();
+            } else {
+                mobileMenu.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-20px]');
+                document.body.style.overflow = '';
+                mobileMenuBtn.innerHTML = '<i data-lucide="menu" class="w-8 h-8"></i>';
+                lucide.createIcons();
+            }
+        };
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', () => {
+            if (isMenuOpen) toggleMenu();
+        }));
+
+        // Ensure starting padding
+        window.dispatchEvent(new Event('scroll'));
+
+        // ── FAQ Toggle ──────────────────────────────────────────
+        function toggleFaq(button) {
+            const item = button.closest('.faq-item');
+            const answer = item.querySelector('.faq-answer');
+            const icon = item.querySelector('.faq-icon');
+
+            // Close all other open FAQs
+            document.querySelectorAll('.faq-item').forEach(otherItem => {
+                if (otherItem !== item) {
+                    otherItem.querySelector('.faq-answer').classList.remove('open');
+                    otherItem.querySelector('.faq-icon').classList.remove('open');
+                    otherItem.classList.remove('border-[#E5D548]');
+                    otherItem.classList.add('border-[#004C4C]/25');
+                }
+            });
+
+            // Toggle current
+            answer.classList.toggle('open');
+            icon.classList.toggle('open');
+
+            if (answer.classList.contains('open')) {
+                item.classList.remove('border-[#004C4C]/25');
+                item.classList.add('border-[#E5D548]');
+            } else {
+                item.classList.remove('border-[#E5D548]');
+                item.classList.add('border-[#004C4C]/25');
+            }
+        }
+
+        // Re-init lucide after FAQ section exists
+        lucide.createIcons();
+
+        // Theme toggle logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const mobileThemeToggleBtn = document.getElementById('mobile-theme-toggle');
+
+        const toggleTheme = () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+            lucide.createIcons();
+        };
+
+        if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
+        if (mobileThemeToggleBtn) mobileThemeToggleBtn.addEventListener('click', toggleTheme);
+
+    </script>
+</body>
+
+</html>
